@@ -1,4 +1,4 @@
-# Recorded V6 dependencies. Keep the runtime-provided CUDA torch build.
+# Recorded dependencies for the final experiment. Keep the runtime-provided CUDA torch build.
 accelerate==1.15.0
 datasets==4.8.5
 numpy==2.4.6

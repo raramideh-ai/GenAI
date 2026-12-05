@@ -1,27 +1,38 @@
 # Adaptive RAG Evidence Sufficiency
 
 Group 14 evaluates whether explicit evidence-sufficiency checking helps multi-hop
-question answering. V6 compares Baseline, Sufficiency, and a retrieval-count-matched
+question answering. The final experiment compares Baseline, Sufficiency, and a retrieval-count-matched
 control on 389 primary questions and 84 four-hop stress questions.
 
-## Verify the reported scores on CPU
+## Quick start from a fresh clone
 
-From this project folder, run:
+Use Git and an existing Python 3 installation. Open Command Prompt, PowerShell,
+or a terminal. From the folder where you want the clone, run:
 
 ```sh
+git clone https://github.com/raramideh-ai/GenAI.git
+cd GenAI/projects/adaptive-rag-evidence-sufficiency
 python verify_reference_scores.py
 ```
 
-This needs only Python and the included [reference scores](reference/v6_scores.csv).
+If you already cloned with GitHub Desktop, open a terminal in the project
+folder and run only the last command. On Windows, if `python` is unavailable,
+try `py -3 verify_reference_scores.py`. You can also run the script with the
+full path to Python from an existing installation. For example, in Command
+Prompt, use `"%USERPROFILE%\miniconda3\python.exe" verify_reference_scores.py`
+if Miniconda is installed in your user folder.
+
+## What the CPU check verifies
+
+The command needs no extra packages or GPU. It reads the included [reference scores](reference/v6_scores.csv).
 It recalculates Exact Match (EM) and mean F1 for the original run, including
 primary exact-match counts of 95/389 for Baseline, 74/389 for Sufficiency,
 and 102/389 for the retrieval-matched control. It checks the saved scores
 without generating new answers or independently rescoring answer text.
 
-## Reproduce the V6 experiment
+## Reproduce the final experiment
 
-Clone this repository and run commands from the project folder containing this
-README. The setup command fetches the benchmark and WikiText from pinned public
+Use the project folder from the quick start above. The setup command fetches the benchmark and WikiText from pinned public
 sources. It checks every prepared file against the original SHA-256 before the
 runner uses it. It stops if the files differ.
 
@@ -43,7 +54,7 @@ python -u run_experiments.py --config config/final_v6.yaml
 The recorded run passed 34 tests. Preflight should show 313 two-hop, 76 three-hop,
 and 84 four-hop questions and 810 corpus documents. The full run writes 1,419 rows
 to `results/final_v6/results.jsonl`. The original T4 run took about 1.52 hours.
-Use a fresh checkout for another run. V6 disables resume, and the
+Use a fresh checkout for another run. The final run disables resume, and the
 [Colab notebook](notebooks/Run_Adaptive_RAG_V6.ipynb) checks for existing results.
 
 The configuration pins Qwen and seed 42. The original E5 revision was unrecorded
@@ -80,7 +91,9 @@ Primary exact-match counts are 95/389 for Baseline, 74/389 for Sufficiency, and
 102/389 for the matched control. Treat the four-hop results as a separate stress
 test because those questions had potential historical exposure.
 
-The checked-in V5.1.1 manifest is required by V6 to verify the primary question
-membership and source hashes. [V6 protocol](docs/V6_EXECUTION.md) ·
+The final run uses the checked-in V5.1.1 manifest to verify primary question
+membership and source hashes. File names and paths containing `v6` or `V6`
+identify this same final experiment in the scripts and saved artifacts.
+[Final experiment protocol](docs/V6_EXECUTION.md) ·
 [Third-party inputs and licenses](docs/third-party.md) ·
 [Historical V4 README](docs/V4_README.md)

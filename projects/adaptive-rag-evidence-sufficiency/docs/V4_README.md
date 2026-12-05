@@ -4,7 +4,10 @@
 
 **Start here:** [Execution guide](execution_guide.md) · [Methodology](methodology.md) · [Reproducibility](reproducibility.md) · [Results interpretation](results_guide.md) · [Decision log](decisions.md).
 
-## Quick start (Colab)
+## Historical Colab workflow
+
+The commands below describe the original V4 package. For the supported workflow,
+follow the [final experiment quick start](../README.md).
 
 Enable T4 GPU from *Runtime > Change runtime type*. Extract this ZIP and open its folder in Colab. Install dependencies and restart the runtime if prompted:
 
@@ -14,7 +17,7 @@ python -m unittest discover -s tests -v
 python -u main.py --mode full
 ```
 
-The Colab notebook `notebooks/Run_Adaptive_RAG.ipynb` contains ready-made execution cells. `--mode full` prepares frozen data, validates the 200-distractor corpus, smoke-tests GPU inference, executes the three-agent held-out run, analyzes it, exports figures, and packages results. Existing valid results are resumed; preparation and GPU-monitoring subprocesses terminate automatically.
+The original V4 package included the Colab notebook `notebooks/Run_Adaptive_RAG.ipynb`. `--mode full` prepares frozen data, validates the 200-distractor corpus, smoke-tests GPU inference, executes the three-agent held-out run, analyzes it, exports figures, and packages results. Existing valid results are resumed; preparation and GPU-monitoring subprocesses terminate automatically.
 
 ### Select individual stages
 
