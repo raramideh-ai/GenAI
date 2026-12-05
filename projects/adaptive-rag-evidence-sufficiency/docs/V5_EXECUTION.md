@@ -1,0 +1,20 @@
+# V5 corrective research protocol
+
+V4 is frozen in `results_v4` (final raw results and historical logs); the original source ZIP is included under `archive`. V5.0 is CPU-only analysis; V5.1 changes parsing, not the research hypothesis. The 389-question follow-up is post-hoc, not a new unseen holdout. Nested 60/150/CoT sampling is intentional; no development-to-final overlap is allowed. Smoke exposure is accepted and disclosed. No GPU inference was executed during package construction.
+
+## Run from the project root
+
+1. CPU: `python validate_research.py` (numpy, scipy, matplotlib required). Outputs are already included in `audit_v5`.
+2. CPU: `python -m unittest discover -s tests -v`.
+3. Prepare original source data and distractors: `python prepare_final.py --download`. Prefer original V4 data files. The corrective preflight refuses changed source hashes, IDs or corpus hash. Do not bypass these checks to force a run.
+4. CPU: `python validate_research.py --data-dir data --output audit_v5_rescored` independently rescoring with original accepted answer variants. This requires matching source files; missing files or hashes are blockers, not a reason to invent variants.
+5. CPU preflight: `python run_experiments.py --config config/final_v5.yaml --download --dry-run`.
+6. GPU development: `python run_experiments.py --config config/dev_v5.yaml --download` (10 two-hop and 5 three-hop development questions, all three arms). Review all traces, fallback counts, unique documents, forced answers and contradictory outputs. Do not proceed if query generation remains systematically broken. No automatic numerical success threshold is asserted; review and freeze the parser before final inference.
+7. GPU corrective final: `python run_experiments.py --config config/final_v5.yaml --download` (all three arms, 389 each). Fresh output directory `results/final_corrective_v5`; resume disabled to avoid mixing sessions. Back up partial runs before restarting.
+8. CPU: `python validate_research.py --results results/final_corrective_v5 --output audit_corrective`. For original runner statistics and export use `python main.py --stage analyze --config config/final_v5.yaml` and `python main.py --stage visualize --config config/final_v5.yaml`.
+
+Do not run the legacy `--mode all` workflow for this follow-up: it is not the V5 protocol. V4 development and stress results are retained, not rerun. Compare V4 and V5 final metrics separately, not as independent samples. Use the same E5 exact dot-product retriever (not FAISS), top-k=2, 3-call cap, seed 42 and frozen corpus. Qwen revision is pinned to the observed V4 commit; V4 E5 revision was not recorded, so exact model equivalence cannot be certified. Fresh embedding cache avoids reuse of old unknown-revision embeddings.
+
+## Corrections and limitations
+
+Matched query parsing now accepts labeled queries and conservative bare single-line questions (the dominant V4 formatting issue); invalid outputs still fall back to the original question and are logged. Contradictory decision fields are rejected; missing sufficiency field may still fall back to valid ACTION for compatibility. Forced raw outputs, next query, query format, fallback and unique-document counts are exported. A valid query does not guarantee relevant or novel evidence. Do not force novelty by changing retrieval policy. No causal decomposition of F1 loss is justified by matched call counts alone. Human trace classification remains pending; no labels are fabricated. Historical logs lack IDs, full precision F1, token counts and traces; raw historical folders are needed for complete cross-run certification. V4 accepted variants were not exported; canonical-only differences are not proof of scoring bugs. V5 exports variants and normalized prediction. Statistical tests include paired stratified percentile CIs and Holm adjustment of the three overall EM comparisons; hop-level results are exploratory. Existing stability plot is order-dependent, not proof of stability. New charts show rounded historical logs separately by experiment; no missing values are invented.

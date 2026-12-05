@@ -1,0 +1,23 @@
+name: development_v5
+split: historical
+hops: [2, 3]
+counts: {2: 10, 3: 5}
+data_dir: data
+output_dir: results
+seed: 42
+limit: null
+conditions: [baseline, sufficiency, retrieval_matched]
+max_retrievals: 3
+top_k: 2
+distractors: 200
+max_doc_chars: 1600
+max_evidence_docs: 6
+max_input_tokens: 4096
+embedding_model: intfloat/e5-base-v2
+embedding_device: auto
+llm_model: Qwen/Qwen2.5-3B-Instruct
+
+embedding_cache_dir: cache/embeddings_v5
+embedding_batch_size: 32
+allow_resume: false
+llm_revision: aa8e72537993ba99e69dfaafa59ed015b17504d1

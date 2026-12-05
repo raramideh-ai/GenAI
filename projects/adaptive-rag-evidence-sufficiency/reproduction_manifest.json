@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "data/2hop_inference.jsonl": "72887ded92e7591ae2c6afcfe1925f2e35fba3cba074dcd3b87d3d8812830b5e",
+    "data/3hop_inference.jsonl": "8ffcd37cdd67d3059bc98d5306df46a5f15c0ca6be3e7ec5f0d52cd26d378d68",
+    "data/4hop_inference.jsonl": "1c542c36c7b92b98444329b40aec714f5de1df0649bbde0122c51a72d698ef0d",
+    "data/wikitext_candidates.json": "9c1b18301fb76736181913f5cb3130c6a67b174370ed45b4a5e64fa78c1037f5",
+    "data/wikitext_candidates.manifest.json": "7ab31404a86d25d0f19be8e328a132832fa4f32b4fab2950a9f42f99daf41ae7"
+  },
+  "reference": {
+    "results/final_v6/results.jsonl": "d3837da4045f846547569a43beb0042cb8c4536d549ca1fb1fa79500cd057035",
+    "results/final_v6/run_manifest.json": "3d1fbdedee923bebe42bf276579ae70d21caa8e9d442cab361a5982b0c40acd5",
+    "results/final_v6/split_manifest.json": "e8c7d9d339bcb4ac8790cf61f46b082027d047d05f0215674761c4a2063e543f",
+    "results/final_v6/corpus_sha256.json": "0dc64afacab53adbbf6a4b74ddc07f15d9b7346a99c11aa87169ccfae2ff5c74",
+    "results/final_v6/environment.json": "29d76640ded51d19241d5eb3b876b71b2b865d96445c6586af2db97e6636c020"
+  }
+}

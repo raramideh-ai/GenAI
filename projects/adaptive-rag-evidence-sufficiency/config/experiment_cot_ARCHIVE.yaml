@@ -1,0 +1,7 @@
+# NON-EXECUTABLE HISTORICAL RECORD. The CoT prompt was overwritten before the large run.
+# DO NOT use this as evidence of a valid CoT ablation.
+name: archived_cot_150_not_validated
+status: excluded_from_main_findings
+counts: {2: 80, 3: 35, 4: 35}
+original_large_run_retrieval_budget: 5
+reason: prompt override and parsing discrepancies in source notebook
